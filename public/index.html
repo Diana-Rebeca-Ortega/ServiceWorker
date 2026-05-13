@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Worker </title>
+</head>
+<body>
+    <h1> hola mundo </h1>
+
+    <script>
+        if("serviceWorker" in navigator){
+            navigator.serviceWorker
+            .register("/sw.js")
+                .then(function (registro){
+                    console.log("service worjer  registrado", registro.scope);
+                })
+                .catch(function(error){
+                    console.log("Eroor al regitrar el sevicio worker  ", error);
+                });
+            
+        }
+    </script>
+</body>
+</html>
